@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Mums Hub — Stop Enduring Breastfeeding Pain & Tears Every Single Feed!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1d3557;
+      --navy-dark: #0f233f;
+      --cyan: #e63946;
+      --cyan-bright: #ff4d5a;
+      --ink: #0d1b2a;
+      --muted: #1e293b;
+      --line: rgba(29, 53, 87, 0.12);
+      --soft: #f8fafc;
+      --mist: #fff6f2;
+      --white: #ffffff;
+      --shadow: 0 24px 80px rgba(29, 53, 87, 0.12);
+      --ease: cubic-bezier(.22,.61,.36,1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      color: var(--ink);
+      background: #ffffff;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.25;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+      z-index: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: var(--cyan);
+      z-index: 60;
+    }
+
+    .announcement-bar {
+      background: var(--navy);
+      color: #fff;
+      text-align: center;
+      padding: 5px 2px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .3px;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 45;
+      margin-bottom: 5px; 
+      box-shadow: 0 4px 18px rgba(15, 35, 63, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .announcement-bar svg {
+      width: 15px;
+      height: 15px;
+      stroke: #ffffff;
+      fill: none;
+    }
+    .announcement-bar span{ 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      align-self: center;
+    gap: 3px;
+
+  }
+
+    .nav {
+      position: fixed;
+      top: 65px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1120px, calc(100% - 32px));
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 999px;
+      box-shadow: 0 18px 60px rgba(29, 53, 87, 0.1);
+      transition: transform 500ms var(--ease), opacity 500ms var(--ease);
+    }
+
+    .nav.hidden {
+      transform: translate(-50%, -180%);
+      opacity: 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: var(--cyan);
+      box-shadow: 0 10px 28px rgba(230, 57, 70, 0.36);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      flex: 1;
+      max-width: 550px;
+      font-size: 13px;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .nav-links a {
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: var(--cyan);
+      transition: width 250ms var(--ease);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after {
+      width: 100%;
+    }
+
+    .nav-cta,
+    .cta {
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 60px;
+      padding: 18px 36px;
+      border-radius: 14px;
+      background: linear-gradient(120deg, var(--cyan) 0%, var(--cyan-bright) 50%, var(--cyan) 100%);
+      color: #fff !important;
+      font-family: "Outfit", sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      cursor: pointer;
+      box-shadow: 0 18px 42px rgba(230, 57, 70, 0.32), 0 8px 18px rgba(29, 53, 87, 0.18);
+      transition: transform 250ms var(--ease), box-shadow 250ms var(--ease);
+      isolation: isolate;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .nav-cta {
+      min-height: 44px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      width: auto;
+      max-width: none;
+    }
+
+    .cta::before,
+    .nav-cta::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      bottom: -50%;
+      left: -82%;
+      width: 50%;
+      transform: skewX(-25deg);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      animation: diagonalStripe 2.2s ease-in-out infinite;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .cta > *, .nav-cta > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta:hover, .cta:focus-visible, .nav-cta:hover, .nav-cta:focus-visible {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 26px 62px rgba(230, 57, 70, 0.44), 0 14px 28px rgba(29, 53, 87, 0.22);
+      outline: none;
+    }
+
+    .cta-cue {
+      width: 22px;
+      height: 24px;
+      margin-right: 10px;
+      display: inline-grid;
+      place-items: center;
+      color: #fff;
+      animation: cueBounce 1.15s var(--ease) infinite;
+    }
+
+    .cta-cue svg {
+      width: 22px;
+      height: 24px;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+    }
+
+    .wrap {
+      width: min(1240px, calc(100% - 40px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    section {
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bg-white { background: #ffffff; }
+    .bg-soft {
+      background: radial-gradient(circle at 80% 20%, rgba(230, 57, 70, 0.05), transparent 40%),
+                  linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%);
+    }
+    .bg-mist {
+      background: radial-gradient(circle at 20% 80%, rgba(29, 53, 87, 0.04), transparent 45%),
+                  linear-gradient(180deg, #fff9e9 0%, #fff1ec 100%);
+    }
+    .bg-navy {
+      background: radial-gradient(circle at 50% 30%, #1d3557, #0a192f 90%);
+      color: #ffffff;
+    }
+
+    .bg-navy p, 
+    .bg-navy p strong {
+      color: #e2e8f0 !important;
+    }
+
+    .hero {
+      min-height: 85vh;
+      display: grid;
+      align-items: center;
+      padding: 130px 0 60px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(30px, 5vw, 60px);
+      align-items: center;
+      justify-items: center;
+      text-align: center;
+    }
+
+    .hook-banner {
+      background: #fff1ec;
+      color: #c1121f;
+      font-weight: 700;
+      font-size: clamp(16px, 2.2vw, 19px);
+      text-align: center;
+      font-style: italic;
+      padding: 18px 24px;
+      border-radius: 16px;
+      border: 1px dashed #e8927c;
+      margin: 0 auto 28px auto; 
+      max-width: 860px;
+      line-height: 1.5;
+      box-shadow: 0 12px 34px rgba(230, 57, 70, 0.08);
+      display: block;
+    }
+
+    .reviews-stacked-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+
+    .avatar-group {
+      display: flex;
+      align-items: center;
+    }
+
+    .avatar-group img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      object-fit: cover;
+      margin-left: -14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      transition: transform 0.25s ease;
+    }
+
+    .avatar-group img:first-child { margin-left: 0; }
+    .avatar-group img:hover {
+      transform: translateY(-4px) scale(1.1);
+      z-index: 5;
+    }
+
+    .review-text-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .stars-icon-row {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      color: #e09f3e;
+    }
+
+    .stars-icon-row svg {
+      width: 18px;
+      height: 18px;
+      fill: #e09f3e;
+      stroke: none;
+    }
+
+    .review-score-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: "Outfit", sans-serif;
+      color: var(--navy);
+      letter-spacing: 0;
+      line-height: 1.15;
+    }
+
+    h1 {
+      max-width: 1080px;
+      margin-inline: auto;
+      font-size: clamp(32px, 5.5vw, 56px);
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: clamp(26px, 4vw, 42px);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    h3 { font-size: clamp(20px, 2.5vw, 28px); font-weight: 800; }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.7;
+      font-weight: 500;
+    }
+
+    .lead {
+      margin-top: 20px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: clamp(18px, 2vw, 21px);
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+      width: 100%;
+    }
+
+    .smh-qual {
+      text-align: center;
+      font-size: 14px;
+      color: #334155;
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(29, 53, 87, 0.08);
+      padding: 32px;
+      transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 70px rgba(29, 53, 87, 0.14);
+    }
+
+    .bg-navy .glass-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .video-section-container {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .video-subheading {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .video-subheading svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--cyan);
+      fill: none;
+      stroke-width: 2.5;
+    }
+
+    .media-container {
+      width: 100%;
+      max-width: 680px;
+      margin: 12px auto 32px auto;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(29, 53, 87, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: #000;
+      position: relative;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 100%;
+      height: 0;
+    }
+
+    .video-wrapper.aspect-4-3 { padding-top: 75%; }
+    .video-wrapper.aspect-16-9 { padding-top: 56.25%; }
+
+    .video-wrapper video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: none;
+    }
+
+    .image-wrapper {
+      width: 100%;
+      max-width: 440px;
+      margin: 28px auto;
+      display: block;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .image-wrapper img {
+      width: 100%;
+      height: auto;
+      border-radius: 20px;
+      display: block;
+      box-shadow: 0 18px 45px rgba(29, 53, 87, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .image-wrapper:hover img {
+      transform: scale(1.03);
+      filter: brightness(1.05);
+    }
+
+    .image-wrapper::after {
+      content: "Click to Expand";
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(15, 35, 63, 0.75);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .image-wrapper:hover::after {
+      opacity: 1;
+    }
+
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 35, 63, 0.92);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      padding: 20px;
+    }
+
+    .lightbox-modal.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-modal img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 16px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
+      object-fit: contain;
+      transform: scale(0.9);
+      transition: transform 0.3s var(--ease);
+    }
+
+    .lightbox-modal.active img {
+      transform: scale(1);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      background: var(--cyan);
+    }
+
+    .lightbox-close svg {
+      width: 24px;
+      height: 24px;
+      stroke: #fff;
+      stroke-width: 2.5;
+    }
+
+    .story-content {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .story-content p {
+      margin-bottom: 18px;
+    }
+
+    .box-highlight {
+      background: rgba(255, 241, 236, 0.9);
+      backdrop-filter: blur(12px);
+      border-left: 6px solid #e63946;
+      border-radius: 16px;
+      padding: 26px;
+      margin: 32px 0;
+      box-shadow: 0 10px 30px rgba(230, 57, 70, 0.06);
+    }
+
+    .box-highlight.blue {
+      background: rgba(238, 243, 249, 0.9);
+      border-left-color: #1d3557;
+      box-shadow: 0 10px 30px rgba(29, 53, 87, 0.06);
+    }
+
+    .box-highlight.tip {
+      background: rgba(255, 249, 233, 0.95);
+      border-left-color: #e09f3e;
+      box-shadow: 0 10px 30px rgba(224, 159, 62, 0.08);
+    }
+
+    .redesigned-list {
+      display: grid;
+      gap: 16px;
+      margin: 28px 0;
+    }
+
+    .list-card-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(29, 53, 87, 0.08);
+      border-radius: 16px;
+      padding: 18px 22px;
+      box-shadow: 0 8px 24px rgba(29, 53, 87, 0.04);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .list-card-item:hover {
+      transform: translateX(6px);
+      border-color: rgba(230, 57, 70, 0.3);
+    }
+
+    .list-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(230, 57, 70, 0.1);
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .list-icon-box svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--cyan);
+      stroke-width: 2.5;
+    }
+
+    .list-content-text {
+      font-size: 17px;
+      color: var(--navy);
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    .list-content-text b {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .timeline-container {
+      position: relative;
+      max-width: 720px;
+      margin: 40px auto 0 auto;
+      padding-left: 30px;
+    }
+
+    .timeline-container::before {
+      content: "";
+      position: absolute;
+      left: 23px;
+      top: 15px;
+      bottom: 25px;
+      width: 4px;
+      background: linear-gradient(180deg, var(--cyan) 0%, rgba(29, 53, 87, 0.2) 100%);
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 36px;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .timeline-node {
+      position: absolute;
+      left: -30px;
+      top: 2px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--cyan);
+      box-shadow: 0 6px 18px rgba(230, 57, 70, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-family: "Outfit", sans-serif;
+      color: var(--cyan);
+      font-size: 18px;
+      z-index: 2;
+    }
+
+    .timeline-card {
+      margin-left: 32px;
+      width: 100%;
+    }
+
+    .timeline-card h4 {
+      margin: 0 0 6px 0;
+      font-family: "Outfit", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .timeline-card h4 svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--cyan);
+      fill: none;
+    }
+
+    .timeline-card p {
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .testimonial-carousel-wrap {
+      position: relative;
+      max-width: 760px;
+      margin: 40px auto 0 auto;
+      overflow: hidden;
+      padding: 10px;
+    }
+
+    .testimonial-track {
+      display: flex;
+      transition: transform 0.5s var(--ease);
+      will-change: transform;
+    }
+
+    .testimonial-slide {
+      flex: 0 0 100%;
+      padding: 10px;
+    }
+
+    .testimonial-card-inner {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 20px 50px rgba(29, 53, 87, 0.08);
+      text-align: left;
+    }
+
+    .testimonial-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .carousel-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(29, 53, 87, 0.15);
+      background: #ffffff;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(29, 53, 87, 0.1);
+      transition: all 0.25s ease;
+    }
+
+    .carousel-btn:hover {
+      background: var(--cyan);
+      color: #ffffff;
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(29, 53, 87, 0.2);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 28px;
+      border-radius: 12px;
+      background: var(--cyan);
+    }
+
+    .smh-pack {
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 24px;
+      padding: 32px;
+      margin: 24px 0;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 40px rgba(29, 53, 87, 0.06);
+      position: relative;
+    }
+
+    .smh-pack.pop {
+      border: 2px solid #e63946;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 24px 60px rgba(230, 57, 70, 0.15);
+    }
+
+    .smh-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e63946;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      margin-bottom: 14px;
+    }
+
+    .smh-tag.best { background: #1d3557; }
+
+    .smh-price {
+      font-size: 32px;
+      font-weight: 800;
+      color: #e63946;
+      font-family: "Outfit", sans-serif;
+      margin-top: 14px;
+    }
+
+    .smh-note {
+      font-size: 15px;
+      color: #475569;
+      font-style: italic;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    .smh-faq {
+      border: 1px solid rgba(29, 53, 87, 0.08);
+      border-radius: 16px;
+      margin: 14px 0;
+      overflow: hidden;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 6px 20px rgba(29, 53, 87, 0.03);
+    }
+
+    .smh-faq summary {
+      padding: 20px 48px 20px 24px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      font-size: 18px;
+      list-style: none;
+      position: relative;
+    }
+
+    .smh-faq summary::-webkit-details-marker { display: none; }
+
+    .smh-faq summary::after {
+      content: "+";
+      position: absolute;
+      right: 24px;
+      top: 18px;
+      font-size: 24px;
+      color: #e63946;
+      line-height: 1;
+      font-weight: 400;
+    }
+
+    .smh-faq[open] summary::after { content: "–"; }
+
+    .smh-faq .a {
+      padding: 0 24px 22px 24px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .tally-embed-container {
+      width: 100%;
+      height: 650px;
+      border-radius: 20px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 10px;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(29, 53, 87, 0.1);
+    }
+
+    .tally-embed-container iframe {
+      width: 100%;
+      min-height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .footer {
+      padding: 54px 0;
+      background: var(--navy-dark);
+      color: #fff;
+    }
+
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer p {
+      color: rgba(255,255,255,.85);
+      font-size: 14px;
+    }
+
+    .sticky-cta {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translate(-50%, 140%);
+      z-index: 40;
+      opacity: 0;
+      transition: transform 350ms var(--ease), opacity 350ms var(--ease);
+      width: min(480px, calc(100% - 28px));
+    }
+
+    .sticky-cta.visible {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    .to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 108px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid rgba(29,53,87,.12);
+      background: rgba(255,255,255,.9);
+      backdrop-filter: blur(16px);
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 250ms var(--ease), transform 250ms var(--ease);
+      z-index: 42;
+      box-shadow: 0 16px 44px rgba(29,53,87,.15);
+    }
+
+    .to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+      will-change: opacity, transform;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes diagonalStripe {
+      0% { left: -85%; }
+      50%, 100% { left: 135%; }
+    }
+
+    @keyframes cueBounce {
+      0%, 100% { transform: translateY(-2px); }
+      50% { transform: translateY(4px); }
+    }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 28px, 1240px); }
+      section { padding: 70px 0; }
+      .hero { padding: 110px 0 40px; }
+      .nav { top: 55px; width: calc(100% - 20px); }
+      .timeline-container { padding-left: 20px; }
+      .timeline-container::before { left: 15px; }
+      .timeline-node { left: -22px; width: 40px; height: 40px; font-size: 16px; }
+      .timeline-card { margin-left: 22px; }
+      .cta { font-size: 18px; padding: 16px 24px; }
+      .tally-embed-container { height: 550px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress" aria-hidden="true"></div>
+
+  <div class="announcement-bar">
+    <span><svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+    FREE Washable Diapers With Every Order Today</span>
+    <span><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    Free Delivery Nationwide</span>
+  </div>
+
+  <nav class="nav" aria-label="Smart Mums Hub">
+    <a class="brand" href="#opening-hook">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path><path d="M12 8v8"></path><path d="M8 12h8"></path></svg>
+      </span>
+      <span>Smart Mums Hub</span>
+    </a>
+    <div class="nav-links">
+      <a href="#opening-hook">HOME</a>
+      <a href="#benefits">BENEFITS</a>
+      <a href="#how-it-works">HOW IT WORKS</a>
+      <a href="#packages">PACKAGES</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="nav-cta" href="#order-form"><span class="cta-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 6 5 5 5-5M7 13l5 5 5-5"></path></svg></span>ORDER NOW</a>
+  </nav>
+
+  <main class="page">
+
+    <!-- HERO SECTION -->
+    <section class="hero bg-soft" id="opening-hook" data-parallax="0.08">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="hook-banner reveal">
+            If you've ever cried during breastfeeding because the pain feels like needles piercing your nipples… or your teething baby suddenly started biting… this is for you.
+          </div>
+
+          <h1 class="reveal">Stop Enduring Breastfeeding Pain & Tears Every Single Feed!</h1>
+          
+          <p class="lead reveal">
+            Discover the "Clinically-Proven" Silicone Shield Thousands of Smart Nigerian Mums Are Now Using for Pain-Free Latching - Without Applying Chemicals That End Up In Your Baby's Mouth
+          </p>
+          
+          <div class="reviews-stacked-container reveal">
+            <div class="avatar-group">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Mum Profile 1">
+              <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&auto=format&fit=crop&q=80" alt="Mum Profile 2">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=80" alt="Mum Profile 3">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80" alt="Mum Profile 4">
+            </div>
+            <div class="review-text-meta">
+              <div class="stars-icon-row">
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <div class="review-score-text">4.9 / 5.0 (87 Verified Mums Reviews)</div>
+            </div>
+          </div>
+          
+          <div class="cta-row reveal">
+            <a class="cta" href="#benefits">
+              <span class="cta-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 6 5 5 5-5M7 13l5 5 5-5"></path></svg></span>
+              Yes! I Want Pain-Free Breastfeeding
+            </a>
+            <p class="smh-qual">Perfect for sore/cracked nipples, flat/inverted nipples & teething babies</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO 1 -->
+    <section class="bg-white">
+      <div class="wrap reveal">
+        <div class="video-section-container">
+          <div class="video-subheading">
+            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>See How The Pain-Free Shield Works in Real Time</span>
+          </div>
+          <div class="media-container">
+            <div class="video-wrapper">
+              <video class="scroll-autoplay" loop muted playsinline preload="metadata">
+                <source src="https://d1yei2z3i6k35z.cloudfront.net/17541446/6a412392297c75.20962830_WhatsAppVideo2026-06-27at12.53.27.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY SECTION -->
+    <section class="bg-mist" data-parallax="0.05">
+      <div class="wrap story-content">
+        <div class="glass-card reveal">
+          <h2>Dear Mother,</h2>
+          <p>I know exactly how you feel right now.</p>
+          <p>That sharp, burning pain every single time your baby latches.</p>
+          <p>The way you hold your breath and bite down hard, just to get through one feed.</p>
+          <p>The tears that come - not only from the pain, but from the guilt.</p>
+          <p>Because you look at your hungry baby, crying at your breast, and you wonder: <em>"Why does something so natural have to hurt this much?"</em></p>
+          <p>Maybe your nipples are sore, cracked, or bleeding.</p>
+          <p>Maybe they're flat or inverted, and your baby keeps slipping off, frustrated and screaming.</p>
+          <p>Or maybe those first little teeth have come in… and now every feed ends with a sharp, sudden bite.</p>
+          <p>And quietly, that heavy thought keeps creeping in: <em>"Maybe I should just give up and switch to formula."</em></p>
+          <p>But formula is expensive - 40,000, ₦50,000 a month and rising.</p>
+          <p>And deep down, you don't want to stop. You just want it to stop hurting.</p>
+          <p><b>You don't have to keep suffering in silence.</b></p>
+
+          <div class="cta-row">
+            <a class="cta" href="#bonus">
+              <span class="cta-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 6 5 5 5-5M7 13l5 5 5-5"></path></svg></span>
+              Yes! I Want Pain-Free Breastfeeding
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO 2 -->
+    <section class="bg-white">
+      <div class="wrap reveal">
+        <div class="video-section-container">
+          <div class="video-subheading">
+            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Real Mum Demonstrating Easy Latching with Silicone Shield</span>
+          </div>
+          <div class="media-container">
+            <div class="video-wrapper">
+              <video class="scroll-autoplay" loop muted playsinline preload="metadata">
+                <source src="https://d1yei2z3i6k35z.cloudfront.net/17541446/6a411e66e7d630.79766361_WhatsAppVideo2026-06-28at08.55.44.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VASELINE / CHEMICALS SECTION -->
+    <section class="bg-soft">
+      <div class="wrap story-content reveal">
+        <div class="glass-card">
+          <h2>"But I'm Already Using Vaseline And Creams…"</h2>
+
+          <div class="box-highlight">
+            <p>If you've been rubbing Vaseline, palm kernel oil, or pharmacy creams on your cracked nipples, I understand why.</p>
+            <p>You're in pain, and you'll reach for anything that brings relief.</p>
+            <p>But here's what nobody warns you about:</p>
+            <p><b>Whatever you put on your nipple goes straight into your baby's mouth at the next feed.</b></p>
+            <p>Vaseline is made from petroleum.</p>
+            <p>That's the same thing used to make fuel and engine grease. It was never meant to be swallowed by a baby.</p>
+            <p>And those scented creams from the pharmacy? Most are full of chemicals and artificial perfume.</p>
+            <p>Your nipples are cracked and open right now.</p>
+            <p>So whatever you rub on doesn't just sit there - it soaks through the broken skin and ends up in your baby's next feed.</p>
+          </div>
+
+          <p><b>This silicone shield solves both problems at once.</b></p>
+          <p>It sits gently over your nipple as a clean barrier. No petroleum. No chemicals.</p>
+          <p>Nothing transfers to your baby - just your pure breastmilk flowing through.</p>
+
+          <div class="cta-row">
+            <a class="cta" href="#packages">
+              <span class="cta-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 6 5 5 5-5M7 13l5 5 5-5"></path></svg></span>
+              Keep My Baby Chemical-Free Order Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT INTRO -->
+    <section class="bg-white">
+      <div class="wrap story-content reveal">
+        <div class="glass-card" style="text-align: center;">
+          <h2>Introducing: The Pain-Free Nipple Shield</h2>
+          <p>A soft, ultra-thin silicone shield that sits gently over your nipple, so your baby latches onto it instead of your sore, cracked skin.</p>
+          <p>The pain stops. The latch finally works. And your baby still gets every drop of your real breastmilk flowing right through.</p>
+          <p>No pins. No struggle. No chemicals touching your baby.</p>
+          <p>Just slip it on in 2 seconds, and feed in peace.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO 3 -->
+    <section class="bg-soft">
+      <div class="wrap reveal">
+        <div class="video-section-container">
+          <div class="video-subheading">
+            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Soft, Ultra-Flexible Food-Grade Silicone Material Showcase</span>
+          </div>
+          <div class="media-container">
+            <div class="video-wrapper aspect-4-3">
+              <video class="scroll-autoplay" loop muted playsinline preload="metadata">
+                <source src="https://d1yei2z3i6k35z.cloudfront.net/17541446/6a412412a30e60.10744559_WhatsAppVideo2026-06-27at12.36.11.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO 4 & IMAGES -->
+    <section class="bg-white">
+      <div class="wrap reveal">
+        <div class="video-section-container">
+          <div class="video-subheading">
+            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Instant Comfort & Protection During Nursing</span>
+          </div>
+          <div class="media-container">
+            <div class="video-wrapper aspect-4-3">
+              <video class="scroll-autoplay" loop muted playsinline preload="metadata">
+                <source src="https://d1yei2z3i6k35z.cloudfront.net/17541446/6a413f06ab39c6.32594603_WhatsAppVideo2026-06-28at16.33.03.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+
+        <div class="image-wrapper reveal" data-fullscreen-img="https://d1yei2z3i6k35z.cloudfront.net/17541446/6a57b891103425.19949260_WhatsAppImage2026-07-15at10.40.56.jpeg">
+          <img src="https://d1yei2z3i6k35z.cloudfront.net/17541446/6a57b891103425.19949260_WhatsAppImage2026-07-15at10.40.56.jpeg" alt="Nipple Shield Product">
+        </div>
+
+        <div class="image-wrapper reveal" data-fullscreen-img="https://d1yei2z3i6k35z.cloudfront.net/17541446/6a43c80d49e562.86070018_IMG_20260630_143055.jpg.jpeg">
+          <img src="https://d1yei2z3i6k35z.cloudfront.net/17541446/6a43c80d49e562.86070018_IMG_20260630_143055.jpg.jpeg" alt="Nipple Shield Application">
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS SECTION -->
+    <section id="benefits" class="bg-mist" data-parallax="0.06">
+      <div class="wrap story-content reveal">
+        <div class="glass-card">
+          <h2>Why This Works</h2>
+
+          <div class="redesigned-list">
+            <div class="list-card-item">
+              <div class="list-icon-box">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="list-content-text">
+                <b>Stops the pain immediately:</b> A gentle barrier over sore, cracked, or bleeding nipples so you can feed without dreading it.
+              </div>
+            </div>
+
+            <div class="list-card-item">
+              <div class="list-icon-box">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="list-content-text">
+                <b>Fixes latch problems:</b> Perfect for flat, inverted, or short nipples. Gives baby a firm shape to grip and latch in seconds.
+              </div>
+            </div>
+
+            <div class="list-card-item">
+              <div class="list-icon-box">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="list-content-text">
+                <b>Protects against teething bites:</b> The soft silicone takes the bite so you don't have to.
+              </div>
+            </div>
+
+            <div class="list-card-item">
+              <div class="list-icon-box">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="list-content-text">
+                <b>Zero chemicals for baby:</b> Nothing harmful passes through, unlike Vaseline and creams.
+              </div>
+            </div>
+
+            <div class="list-card-item">
+              <div class="list-icon-box">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="list-content-text">
+                <b>Saves you from formula bills:</b> Keep breastfeeding instead of spending ₦40,000+ every month.
+              </div>
+            </div>
+
+            <div class="list-card-item">
+              <div class="list-icon-box">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="list-content-text">
+                <b>Hygienic & reusable:</b> Easy to sterilize and reuse for months. Comes with a storage case.
+              </div>
+            </div>
+
+            <div class="list-card-item">
+              <div class="list-icon-box">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="list-content-text">
+                <b>Discreet & comfortable:</b> Thin and flexible, slips inside your bra. Nobody will know.
+              </div>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <a class="cta" href="#order-form">
+              <span class="cta-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 6 5 5 5-5M7 13l5 5 5-5"></path></svg></span>
+              Yes! I Want Pain-Free Feeds
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OBJECTION & TIP -->
+    <section class="bg-soft">
+      <div class="wrap story-content reveal">
+        <div class="glass-card">
+          <h2>"Isn't This Just Another Solution That Won't Work?"</h2>
+
+          <p>These are <b>not</b> the old, hard plastic shields from years ago.</p>
+          <p>They're modern, ultra-thin, flexible silicone...</p>
+          <p>So your baby still feels your warmth, still smells you, and still gets every drop of your real milk.</p>
+
+          <div class="box-highlight tip">
+            <p style="display: flex; align-items: center; gap: 8px;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e09f3e" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <b>One honest tip so it actually works for you:</b>
+            </p>
+            <p>Many mums complain that shields "keep falling off."</p>
+            <p>Here's the fix:</p>
+            <p><b>Squeeze out 2–3 drops of your milk onto the inside of the shield before you place it on.</b></p>
+            <p>The milk creates gentle suction that holds it in place, and your baby smells the milk and latches faster.</p>
+            <p>Dry skin = it slips. A few drops of milk = it grips.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO USE -->
+    <section id="how-it-works" class="bg-white" data-parallax="0.04">
+      <div class="wrap story-content reveal">
+        <h2>How To Use It - As Easy As 1, 2, 3</h2>
+        <p style="text-align: center;">Worried it's complicated? It's not. You'll get the hang of it on your very first feed.</p>
+
+        <div class="timeline-container">
+          <div class="timeline-item reveal">
+            <div class="timeline-node">1</div>
+            <div class="timeline-card glass-card">
+              <h4>
+                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2v6M12 18v4M4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M2 12h6M18 12h4M4.93 19.07l4.24-4.24M14.83 9.17l4.24-4.24"/></svg>
+                Sterilize It First
+              </h4>
+              <p>Before the first use, boil it for 2–3 minutes or sterilize it with your baby's bottles. Let it air-dry.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-node">2</div>
+            <div class="timeline-card glass-card">
+              <h4>
+                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                Add 2–3 Drops of Milk
+              </h4>
+              <p>Squeeze a few drops of your breastmilk onto the inside. This keeps it from slipping and helps baby latch faster.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-node">3</div>
+            <div class="timeline-card glass-card">
+              <h4>
+                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Place It Over Your Nipple
+              </h4>
+              <p>Centre it over your nipple and press the edges gently so it grips. Make sure your nipple sits inside the tip.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-node">4</div>
+            <div class="timeline-card glass-card">
+              <h4>
+                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                Latch Your Baby
+              </h4>
+              <p>Bring baby to the breast as normal. They latch onto the shield, the milk flows through, and you feed without pain.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-node">5</div>
+            <div class="timeline-card glass-card">
+              <h4>
+                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                Wash & Store
+              </h4>
+              <p>After the feed, rinse, wash with mild soap, and keep it in its case. Reusable for months.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-row" style="margin-top: 40px;">
+          <a class="cta" href="#order-form">
+            <span class="cta-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 6 5 5 5-5M7 13l5 5 5-5"></path></svg></span>
+            Order My Shield Now
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS CAROUSEL -->
+    <section class="bg-soft">
+      <div class="wrap story-content reveal">
+        <h2>Real Mums Are Saying…</h2>
+
+        <div class="testimonial-carousel-wrap">
+          <div class="testimonial-track" id="testimonialTrack">
+            <div class="testimonial-slide">
+              <div class="testimonial-card-inner">
+                <div class="stars-icon-row" style="margin-bottom: 12px;">
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <p>"I was already planning to start formula because the pain was too much for me. The very first feed with this one, no more crying. My nipples healed within days. Best money I have spent this year."</p>
+                <div class="who" style="font-weight: 800; color: var(--navy); margin-top: 14px;">— Aisha, Kaduna</div>
+              </div>
+            </div>
+
+            <div class="testimonial-slide">
+              <div class="testimonial-card-inner">
+                <div class="stars-icon-row" style="margin-bottom: 12px;">
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <p>"My nipples are flat and my baby could not latch at all. He was always frustrated and screaming during feeds. With this shield he latched immediately. I nearly cried because it was that easy."</p>
+                <div class="who" style="font-weight: 800; color: var(--navy); margin-top: 14px;">— Chidinma, Lagos</div>
+              </div>
+            </div>
+
+            <div class="testimonial-slide">
+              <div class="testimonial-card-inner">
+                <div class="stars-icon-row" style="margin-bottom: 12px;">
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <p>"When my baby's teeth came out, the biting turned feeding into a nightmare. This one saved me. Now I feed in peace, and I stopped wasting money on tin milk every week."</p>
+                <div class="who" style="font-weight: 800; color: var(--navy); margin-top: 14px;">— Funke, Ibadan</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-controls">
+            <button class="carousel-btn" id="prevSlide" aria-label="Previous Testimonial">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="carousel-dots" id="carouselDots">
+              <div class="dot active" data-index="0"></div>
+              <div class="dot" data-index="1"></div>
+              <div class="dot" data-index="2"></div>
+            </div>
+            <button class="carousel-btn" id="nextSlide" aria-label="Next Testimonial">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO 5 -->
+    <section class="bg-white">
+      <div class="wrap reveal">
+        <div class="video-section-container">
+          <div class="video-subheading">
+            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>See How Easy It Is To Clean & Sterilize Daily</span>
+          </div>
+          <div class="media-container">
+            <div class="video-wrapper aspect-16-9">
+              <video class="scroll-autoplay" loop muted playsinline preload="metadata">
+                <source src="https://d1yei2z3i6k35z.cloudfront.net/17541446/6a4439994e8380.02256333_video5918170574009411296.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BONUSES SECTION -->
+    <section id="bonus" class="bg-mist" data-parallax="0.05">
+      <div class="wrap story-content reveal">
+        <div class="glass-card">
+          <h2 style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e63946" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            Exclusive Bonuses For Orders Today
+          </h2>
+
+          <div class="box-highlight blue">
+            <p>Order before midnight and you'll also receive FREE washable diapers:</p>
+            <p style="display: flex; align-items: flex-start; gap: 8px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d3557" stroke-width="2" style="flex-shrink:0; margin-top:4px;"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+              <b>BONUS 1: FREE Washable Diapers For Sizes 1-3 (worth up to ₦15,000)</b>
+            </p>
+            <p>Soft, reusable washable diapers added to your order as a free gift - but only for mums who order today.</p>
+            <p>Each one would normally cost you about ₦2,500 in the market.</p>
+            <p>Depending on the package you choose, that's up to <b>₦15,000 worth of diapers</b> you get without paying a single kobo.</p>
+            <p>(The exact quantity for each package is shown just below.)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO 6 -->
+    <section class="bg-white">
+      <div class="wrap reveal">
+        <div class="video-section-container">
+          <div class="video-subheading">
+            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Soft, Breathable Reusable Diapers Gift Unboxing</span>
+          </div>
+          <div class="media-container">
+            <div class="video-wrapper">
+              <video class="scroll-autoplay" loop muted playsinline preload="metadata">
+                <source src="https://d1yei2z3i6k35z.cloudfront.net/17541446/6a412c59d40e68.09071229_WhatsAppVideo2026-06-04at23.14.11.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BONUS HANDBOOK -->
+    <section class="bg-soft">
+      <div class="wrap story-content reveal">
+        <div class="glass-card">
+          <div class="box-highlight blue">
+            <p style="display: flex; align-items: flex-start; gap: 8px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d3557" stroke-width="2" style="flex-shrink:0; margin-top:4px;"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+              <b>BONUS 2: The Pain-Free Breastfeeding Handbook</b> <em>(PDF worth ₦5,000)</em>
+            </p>
+            <p>Sent straight to your WhatsApp. Inside, you'll discover:</p>
+
+            <div class="redesigned-list" style="margin-top: 18px;">
+              <div class="list-card-item">
+                <div class="list-icon-box">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="list-content-text">The exact way to use your shield so it never slips off mid-feed</div>
+              </div>
+              <div class="list-card-item">
+                <div class="list-icon-box">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="list-content-text">Why Vaseline & common creams may harm your baby, and the safe natural alternatives</div>
+              </div>
+              <div class="list-card-item">
+                <div class="list-icon-box">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="list-content-text">How to soothe a teething baby so the biting stops</div>
+              </div>
+              <div class="list-card-item">
+                <div class="list-icon-box">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="list-content-text">The simple plan to wean off the shield once your nipples heal</div>
+              </div>
+              <div class="list-card-item">
+                <div class="list-icon-box">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="list-content-text">Nigerian foods that naturally boost your milk supply</div>
+              </div>
+            </div>
+
+            <p><b>Both bonuses disappear after today.</b></p>
+          </div>
+
+          <div class="image-wrapper reveal" data-fullscreen-img="https://d1yei2z3i6k35z.cloudfront.net/17541446/6a4144aa4f7d67.70089125_1bfe1a84-9733-4296-aa07-10959691a42e.jpg">
+            <img src="https://d1yei2z3i6k35z.cloudfront.net/17541446/6a4144aa4f7d67.70089125_1bfe1a84-9733-4296-aa07-10959691a42e.jpg" alt="Bonus Graphic 1">
+          </div>
+
+          <div class="image-wrapper reveal" data-fullscreen-img="https://d1yei2z3i6k35z.cloudfront.net/17541446/6a43c736bad5b0.56724859_Gemini_Generated_Image_imeykimeykimeyki1.png">
+            <img src="https://d1yei2z3i6k35z.cloudfront.net/17541446/6a43c736bad5b0.56724859_Gemini_Generated_Image_imeykimeykimeyki1.png" alt="Bonus Graphic 2">
+          </div>
+
+          <div class="image-wrapper reveal" data-fullscreen-img="https://d1yei2z3i6k35z.cloudfront.net/17541446/6a57b904e353a4.52704757_WhatsAppImage2026-07-15at10.40.56.jpeg">
+            <img src="https://d1yei2z3i6k35z.cloudfront.net/17541446/6a57b904e353a4.52704757_WhatsAppImage2026-07-15at10.40.56.jpeg" alt="Bonus Graphic 3">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGES SECTION -->
+    <section id="packages" class="bg-mist" data-parallax="0.05">
+      <div class="wrap story-content reveal">
+        <h2>Here's Everything You Get Today</h2>
+
+        <div class="smh-pack reveal">
+          <h3>Package 1: The Relief Starter</h3>
+          <div class="redesigned-list" style="margin: 16px 0;">
+            <div class="list-card-item">
+              <div class="list-icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="list-content-text">1 Pair of Premium Silicone Nipple Shield</div>
+            </div>
+            <div class="list-card-item">
+              <div class="list-icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="list-content-text">2 FREE Washable Diapers For Sizes 1-3 (worth ₦8,000)</div>
+            </div>
+            <div class="list-card-item">
+              <div class="list-icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="list-content-text">FREE Pain-Free Breastfeeding Handbook (worth ₦5,000)</div>
+            </div>
+            <div class="list-card-item">
+              <div class="list-icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="list-content-text">FREE delivery nationwide</div>
+            </div>
+            <div class="list-card-item">
+              <div class="list-icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="list-content-text">30-Day "Pain-Free or Full Refund" Guarantee</div>
+            </div>
+          </div>
+          <div class="smh-price">₦36,000</div>
+        </div>
+
+        <div class="smh-pack pop reveal">
+          <span class="smh-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            Most Popular
+          </span>
+          <h3>Package 2: The Smart Mum Bundle</h3>
+          <div class="redesigned-list" style="margin: 16px 0;">
+            <div class="list-card-item">
+              <div class="list-icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="list-content-text">2 Pair of Premium Silicone Nipple Shields (one per breast + spare while washing)</div>
+            </div>
+            <div class="list-card-item">
+              <div class="list-icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="list-content-text">4 FREE Washable Diapers For Sizes 1-3 (worth ₦15,000)</div>
+            </div>
+            <div class="list-card-item">
+              <div class="list-icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="list-content-text">FREE Pain-Free Breastfeeding Handbook (worth ₦5,000)</div>
+            </div>
+            <div class="list-card-item">
+              <div class="list-icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="list-content-text">FREE delivery nationwide</div>
+            </div>
+            <div class="list-card-item">
+              <div class="list-icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="list-content-text">30-Day "Happy Mum or Full Refund" Guarantee</div>
+            </div>
+          </div>
+          <div class="smh-price">₦57,000</div>
+          <p class="smh-note" style="color:#e63946;font-weight:800;font-style:normal;font-size:16px; display:flex; align-items:center; gap:6px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e63946" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+            You save ₦15,000 vs buying two starters separately!
+          </p>
+          <p class="smh-note">Most mums choose this — you always have a clean shield ready while the other one is washing.</p>
+        </div>
+
+        <div class="smh-pack reveal">
+          <span class="smh-tag best">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l4 6-10 12L2 9z"/></svg>
+            Best Value
+          </span>
+          <h3>Package 3: The Complete Nursing Pack</h3>
+          <div class="redesigned-list" style="margin: 16px 0;">
+            <div class="list-card-item">
+              <div class="list-icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="list-content-text">3 Pair of Premium Silicone Nipple Shields</div>
+            </div>
+            <div class="list-card-item">
+              <div class="list-icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="list-content-text">6 FREE Washable Diapers For Sizes 1-3 (worth ₦25,000)</div>
+            </div>
+            <div class="list-card-item">
+              <div class="list-icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="list-content-text">FREE Pain-Free Breastfeeding Handbook (worth ₦5,000)</div>
+            </div>
+            <div class="list-card-item">
+              <div class="list-icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="list-content-text">FREE delivery nationwide</div>
+            </div>
+            <div class="list-card-item">
+              <div class="list-icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="list-content-text">30-Day "Happy Mum or Full Refund" Guarantee</div>
+            </div>
+          </div>
+          <div class="smh-price">₦78,000</div>
+          <p class="smh-note" style="color:#e63946;font-weight:800;font-style:normal;font-size:16px; display:flex; align-items:center; gap:6px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e63946" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+            You save a massive ₦30,000 vs buying three starters separately!
+          </p>
+          <p class="smh-note">Perfect for mums of twins, or those who want spares for the whole breastfeeding journey.</p>
+        </div>
+
+        <div class="cta-row">
+          <a class="cta" href="https://tally.so/r/44yz1X">
+            <span class="cta-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 6 5 5 5-5M7 13l5 5 5-5"></path></svg></span>
+            Place My Order Now
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDER FORM -->
+    <section id="order-form" class="bg-white">
+      <div class="wrap story-content reveal">
+        <div class="glass-card">
+          <div class="tally-embed-container">
+            <iframe data-tally-src="https://tally.so/embed/44yz1X?hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="500" frameborder="0" marginheight="0" marginwidth="0" title="Complete Your Order — Smart Mums Hub"></iframe>
+            <script>
+              var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function(e){e.src=e.dataset.tallySrc})};
+              if("undefined"!=typeof Tally)v();
+              else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}
+            </script>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHATSAPP CONTACT -->
+    <section class="bg-soft">
+      <div class="wrap story-content reveal" style="text-align: center;">
+        <p style="color:#1e293b;">Have a question, or want to make an enquiry before ordering?</p>
+        <a href="https://wa.link/80wpcp" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:480px;margin:14px auto 0;background:#25D366;color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:18px 24px;border-radius:14px;box-shadow:0 8px 24px rgba(37,211,102,.35);font-family:inherit;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.1.55 4.15 1.6 5.95L2 22l4.25-1.11c1.74.95 3.7 1.45 5.79 1.45h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.13h-.01c-1.86 0-3.68-.5-5.27-1.45l-.38-.22-2.52.66.67-2.46-.25-.39a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42-.14 0-.31-.02-.47-.02-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+          Chat With Us On WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- GUARANTEE & FAQ -->
+    <section id="faq" class="bg-mist" data-parallax="0.04">
+      <div class="wrap story-content reveal">
+        <div class="glass-card">
+          <h2>Our Iron-Clad 30-Day Guarantee</h2>
+          <div class="box-highlight">
+            <p>Try your shield for a full 30 days. Use it. Feel the difference.</p>
+            <div class="redesigned-list" style="margin: 16px 0;">
+              <div class="list-card-item">
+                <div class="list-icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="list-content-text">If your nipples aren't healing…</div>
+              </div>
+              <div class="list-card-item">
+                <div class="list-icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="list-content-text">If your baby's latch hasn't improved…</div>
+              </div>
+              <div class="list-card-item">
+                <div class="list-icon-box"><svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="list-content-text">If you're not feeding more comfortably…</div>
+              </div>
+            </div>
+            <p>Just send us a WhatsApp message and we'll refund every naira. No questions asked. You keep the free handbook either way.</p>
+          </div>
+
+          <div class="cta-row">
+            <a class="cta" href="#order-form">
+              <span class="cta-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 6 5 5 5-5M7 13l5 5 5-5"></path></svg></span>
+              Yes! I Want Pain-Free Breastfeeding
+            </a>
+          </div>
+
+          <h2 style="margin-top: 50px;">Frequently Asked Questions</h2>
+
+          <details class="smh-faq">
+            <summary>I've been using Vaseline / cream. Is the shield really better?</summary>
+            <div class="a">Yes. Vaseline and many creams contain petroleum and chemicals your baby swallows at the next feed. The shield protects your nipple with a clean barrier — nothing harmful reaches your baby, and your real breastmilk still flows through.</div>
+          </details>
+
+          <details class="smh-faq">
+            <summary>Will it stay in place or keep falling off?</summary>
+            <div class="a">It holds well when used correctly. Squeeze out 2–3 drops of milk into the shield before placing it — this creates gentle suction that keeps it on. Your free handbook covers this in detail.</div>
+          </details>
+
+          <details class="smh-faq">
+            <summary>Will this work for my teething baby who bites?</summary>
+            <div class="a">Yes. The soft silicone takes the bite, so feeds don't hurt when those new teeth come in.</div>
+          </details>
+
+          <details class="smh-faq">
+            <summary>What if I have flat or inverted nipples?</summary>
+            <div class="a">This is exactly what it's designed for. The shield gives baby a firm shape to grip — many mums see baby latch from the very first try.</div>
+          </details>
+
+          <details class="smh-faq">
+            <summary>How do I clean it?</summary>
+            <div class="a">Boil it or sterilize it with your baby's bottles. Reusable for months, and it comes with a storage case.</div>
+          </details>
+
+          <details class="smh-faq">
+            <summary>How do I know I'll get my order?</summary>
+            <div class="a">FREE nationwide delivery, a dedicated WhatsApp support line, and a 30-Day Money-Back Guarantee. The risk is on us, not you.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCLAIMER (With Changed Text Color to #e2e8f0 for High Contrast) -->
+    <section class="bg-navy">
+      <div class="wrap story-content" style="border-top: 1px solid rgba(255,255,255,0.15); padding-top: 25px; font-size: 13px; line-height: 1.6;">
+        <p><strong>Disclaimer & Affiliation:</strong> This site is not a part of the Facebook, Instagram, or TikTok websites or Meta Inc., and is not endorsed by them in any way.</p>
+        <p><strong>Medical & Health Notice:</strong> The information provided in this handbook and on this page is for educational purposes only and is not a substitute for professional medical, pediatric, or lactation advice. A nipple shield is a temporary aid, not a permanent solution. If you experience persistent nipple pain, cracked skin, bleeding, or have concerns about your baby’s feeding intake and weight gain, please consult your doctor or a certified lactation consultant immediately.</p>
+        <p><strong>Results Notice:</strong> Individual results may vary. Breastfeeding success depends on various factors, including proper latch technique, baby's overall health, and maternal health. We always recommend using breastfeeding aids under the guidance of a healthcare professional if you are experiencing significant difficulties.</p>
+        <p style="text-align: center; margin-top: 30px; font-weight: bold; color: #ffffff;">
+          Smart Mums Hub ©2026. All Rights Reserved.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <a class="brand" href="#opening-hook" style="color: #ffffff;">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path><path d="M12 8v8"></path><path d="M8 12h8"></path></svg>
+        </span>
+        <span>Smart Mums Hub</span>
+      </a>
+      <p>Nippleshield</p>
+    </div>
+  </footer>
+
+  <div class="sticky-cta">
+    <a class="cta" href="#order-form">
+      <span class="cta-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 6 5 5 5-5M7 13l5 5 5-5"></path></svg></span>
+      ORDER NOW
+    </a>
+  </div>
+
+  <a class="to-top" href="#opening-hook" aria-label="To Top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"></path></svg>
+  </a>
+
+  <!-- Lightbox Modal for Fullscreen Image Viewing -->
+  <div class="lightbox-modal" id="lightboxModal" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close Fullscreen Image">
+      <svg viewBox="0 0 24 24" fill="none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <img id="lightboxImg" src="" alt="Fullscreen View">
+  </div>
+
+  <script>
+    // Scroll progress bar & Nav toggle
+    const progress = document.querySelector('.progress');
+    const nav = document.querySelector('.nav');
+    const topButton = document.querySelector('.to-top');
+    const stickyCta = document.querySelector('.sticky-cta');
+    const parallaxItems = document.querySelectorAll('[data-parallax]');
+    let lastScroll = 0;
+
+    function onScroll() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = `${docHeight > 0 ? (scrollTop / docHeight) * 100 : 0}%`;
+
+      nav.classList.toggle('hidden', scrollTop > lastScroll && scrollTop > 180);
+      topButton.classList.toggle('visible', scrollTop > 700);
+      stickyCta.classList.toggle('visible', scrollTop > window.innerHeight * 0.85);
+
+      parallaxItems.forEach(item => {
+        const speed = parseFloat(item.dataset.parallax || 0.05);
+        const rect = item.getBoundingClientRect();
+        const yPos = (window.innerHeight - rect.top) * speed;
+        item.style.transform = `translateY(${yPos * -0.2}px)`;
+      });
+
+      lastScroll = Math.max(scrollTop, 0);
+    }
+
+    // Scroll Reveal Observer
+    const observerOptions = { threshold: 0.12 };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach((el, index) => {
+      el.style.transitionDelay = `${(index % 4) * 0.08}s`;
+      observer.observe(el);
+    });
+
+    // // Scroll-based Video Autoplay
+    // const videoObserverOptions = { threshold: 0.5 };
+    // const videoObserver = new IntersectionObserver((entries) => {
+    //   entries.forEach(entry => {
+    //     const video = entry.target;
+    //     if (entry.isIntersecting) {
+    //       const playPromise = video.play();
+    //       if (playPromise !== undefined) {
+    //         playPromise.catch(error => {
+    //           console.log("Autoplay hindered by browser policy:", error);
+    //         });
+    //       }
+    //     } else {
+    //       video.pause();
+    //     }
+    //   });
+    // }, videoObserverOptions);
+
+    // document.querySelectorAll('video.scroll-autoplay').forEach(video => {
+    //   videoObserver.observe(video);
+    // });
+
+    // Clickable Fullscreen Image Lightbox
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('[data-fullscreen-img]').forEach(imgWrapper => {
+      imgWrapper.addEventListener('click', () => {
+        const fullSrc = imgWrapper.getAttribute('data-fullscreen-img');
+        lightboxImg.src = fullSrc;
+        lightboxModal.classList.add('active');
+        lightboxModal.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    function closeLightbox() {
+      lightboxModal.classList.remove('active');
+      lightboxModal.setAttribute('aria-hidden', 'true');
+      lightboxImg.src = "";
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightboxModal.classList.contains('active')) {
+        closeLightbox();
+      }
+    });
+
+    // Testimonials Carousel Logic
+    const track = document.getElementById('testimonialTrack');
+    const slides = document.querySelectorAll('.testimonial-slide');
+    const dots = document.querySelectorAll('#carouselDots .dot');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+    let currentIndex = 0;
+
+    function updateCarousel(index) {
+      currentIndex = (index + slides.length) % slides.length;
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentIndex);
+      });
+    }
+
+    prevBtn.addEventListener('click', () => updateCarousel(currentIndex - 1));
+    nextBtn.addEventListener('click', () => updateCarousel(currentIndex + 1));
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => updateCarousel(i));
+    });
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>
