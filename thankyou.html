@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Mums Hub — Offer Thank You Page</title>
+  <title>Smart Mums Hub — Thank You Page</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
   <style>
     :root {
       --navy: #1d3557;
@@ -80,7 +81,6 @@
       text-transform: uppercase;
       position: relative;
       z-index: 45;
-      margin-bottom: 28px; 
       box-shadow: 0 4px 18px rgba(15, 35, 63, 0.15);
       display: flex;
       align-items: center;
@@ -268,7 +268,7 @@
       min-height: 70vh;
       display: grid;
       align-items: center;
-      padding: 130px 0 60px;
+      padding: 40px 0 60px;
     }
 
     .hero-grid {
@@ -578,7 +578,7 @@
     @media (max-width: 720px) {
       .wrap { width: min(100% - 28px, 1240px); }
       section { padding: 60px 0; }
-      .hero { padding: 110px 0 40px; }
+      .hero { padding: 40px 0 40px; }
       .nav { top: 55px; width: calc(100% - 22px); }
       .cta { font-size: 17px; padding: 16px 20px; }
       .glass-card { padding: 24px; }
@@ -591,25 +591,11 @@
 
   <!-- Announcement Bar with SVG Icons -->
   <div class="announcement-bar">
-    <svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-    <span>ORDER CONFIRMED •</span>
-    <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    <span><svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+    ORDER CONFIRMED </span>
+    <span><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
     <span>Delivery Takes 24-48 Hours</span>
   </div>
-
-  <!-- Navigation Bar -->
-  <nav class="nav" aria-label="Smart Mums Hub">
-    <a class="brand" href="#opening-hook">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path><path d="M12 8v8"></path><path d="M8 12h8"></path></svg>
-      </span>
-      <span>Smart Mums Hub</span>
-    </a>
-    <a class="nav-cta whatsapp-cta" href="https://wa.link/ynyjia" target="_blank" rel="nofollow">
-      <span class="cta-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 6 5 5 5-5M7 13l5 5 5-5"></path></svg></span>
-      Chat On WhatsApp
-    </a>
-  </nav>
 
   <main class="page">
 
